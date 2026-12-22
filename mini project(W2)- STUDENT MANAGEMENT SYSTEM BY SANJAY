@@ -1,0 +1,143 @@
+import csv
+
+FILE_NAME = "students.csv"
+
+
+# Read students from CSV file
+def load_students():
+    try:
+        with open(FILE_NAME, "r", newline="") as file:
+            reader = csv.DictReader(file)
+            return list(reader)
+
+    except FileNotFoundError:
+        return []
+
+
+# Save students into CSV file
+def save_students(students):
+    with open(FILE_NAME, "w", newline="") as file:
+
+        fieldnames = ["name", "roll_number", "marks"]
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=fieldnames
+        )
+
+        writer.writeheader()
+        writer.writerows(students)
+
+
+# Add student
+def add_student(students):
+
+    name = input("Enter student name: ")
+    roll = input("Enter roll number: ")
+    marks = input("Enter marks: ")
+
+    for student in students:
+        if student["roll_number"] == roll:
+            print("Roll number already exists!")
+            return
+
+    try:
+        marks = float(marks)
+
+        if not 0 <= marks <= 100:
+            print("Marks must be between 0 and 100!")
+            return
+
+    except ValueError:
+        print("Enter valid marks!")
+        return
+
+    student = {
+        "name": name,
+        "roll_number": roll,
+        "marks": str(marks)
+    }
+
+    students.append(student)
+
+    save_students(students)
+
+    print("Student added successfully!")
+
+
+# Search student
+def search_student(students):
+
+    roll = input("Enter roll number: ")
+
+    for student in students:
+
+        if student["roll_number"] == roll:
+            print("Student Found!")
+            print(student)
+            return
+
+    print("Student not found!")
+
+
+# Delete student
+def delete_student(students):
+
+    roll = input("Enter roll number to delete: ")
+
+    for student in students:
+
+        if student["roll_number"] == roll:
+            students.remove(student)
+
+            save_students(students)
+
+            print("Student deleted successfully!")
+            return
+
+    print("Student not found!")
+
+
+# Display all students
+def display_students(students):
+
+    if not students:
+        print("No student records found!")
+        return
+
+    for student in students:
+        print(student)
+
+
+# Main program
+students = load_students()
+
+while True:
+
+    print("\n--- STUDENT MANAGEMENT SYSTEM ---")
+    print("1. Add Student")
+    print("2. Search Student")
+    print("3. Delete Student")
+    print("4. Display Students")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_student(students)
+
+    elif choice == "2":
+        search_student(students)
+
+    elif choice == "3":
+        delete_student(students)
+
+    elif choice == "4":
+        display_students(students)
+
+    elif choice == "5":
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice!")

@@ -1,0 +1,9 @@
+import json
+
+with open("student.json", "r") as file:
+
+    data = json.load(file)
+
+    print("Student Details")
+
+    print(json.dumps(data, indent=4))
